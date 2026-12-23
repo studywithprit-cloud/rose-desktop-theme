@@ -1,0 +1,9 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+}
+.main-root {
+    background-color: #FBA1B7 !important;
+}
+.spotify__container--isFocus {
+    box-shadow: 0 0 8px #FFD1DA !important;
+}
