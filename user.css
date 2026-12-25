@@ -1,9 +1,11 @@
 body {
-    font-family: 'Segoe UI', Arial, sans-serif !important;
+    font-family: "Segoe UI", Arial, sans-serif !important;
 }
 .main-root {
-    background-color: #FBA1B7 !important;
+    background-color: var(--spice-main, #FBA1B7) !important;
+    color: var(--spice-text, #361327);
 }
-.spotify__container--isFocus {
-    box-shadow: 0 0 8px #FFD1DA !important;
+.spotify__container--isFocus, .main-root :focus-visible {
+    outline: 3px solid var(--spice-text, #361327);
+    outline-offset: 3px;
 }

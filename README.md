@@ -24,3 +24,9 @@ Compare the highlight and active button colors with the background. Check normal
 ## Scope and limitations
 
 Host selectors may change between releases. Save the current theme before switching.
+
+## Preview without installing
+
+Run python -m http.server 8080 --bind 127.0.0.1 and open [the local preview](http://127.0.0.1:8080/preview.html). The page reads color.ini, applies user.css and lets you test hover, keyboard focus and selected states. It has no playback or account integration.
+
+Run python -m unittest -v to validate hex values and eight text and background combinations against a minimum contrast ratio of 4.5. Check the actual host separately before distribution.
