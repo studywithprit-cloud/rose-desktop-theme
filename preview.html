@@ -19,6 +19,7 @@ li{padding:.45rem 0}
 <section><small>LIBRARY</small><h2>Reading room</h2>
 <button aria-pressed="false">Save collection</button>
 <ol><li>Window seat</li><li>Peach blossom</li><li>Golden hour</li></ol></section>
+<section><h2>Palette</h2><div id="palette" style="display:grid;gap:12px"></div></section>
 </main><script>
 const button = document.querySelector('button');
 button.onclick = () => {
@@ -33,6 +34,18 @@ fetch('./color.ini').then(r => {
   const pairs = [...text.matchAll(/^([a-z-]+)\s*=\s*(#[a-f0-9]{6})\s*$/gim)];
   if (!pairs.length) throw Error();
   for(const [,name,value] of pairs) document.body.style.setProperty('--spice-'+name,value);
+  for (const [, name, value] of pairs) {
+    const label = document.createElement('label');
+    label.textContent = name + ' ';
+    const field = document.createElement('input');
+    field.readOnly = true;
+    field.value = value;
+    field.size = 8;
+    field.style.borderLeft = '22px solid ' + value;
+    field.onfocus = field.onclick = () => field.select();
+    label.append(field);
+    document.querySelector('#palette').append(label);
+  }
   document.querySelector('#notice').textContent = pairs.length+' colors loaded. Try Tab to check keyboard focus.';
 }).catch(()=>document.querySelector('#notice').textContent='Serve this folder over HTTP to load color.ini.');
 </script></body></html>
